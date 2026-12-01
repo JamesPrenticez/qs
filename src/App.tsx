@@ -230,6 +230,7 @@ const Footer = styled.footer`
 
 /** flip to false to hide the hero crane */
 const SHOW_CRANE = false;
+const SHOW_CV = false;
 
 const all = companies.flatMap((c) => c.projects.map((p) => ({ p, company: c })));
 const highlights = all.filter(({ p }) => p.feature).sort((a, b) => a.p.feature!.rank - b.p.feature!.rank);
@@ -249,9 +250,11 @@ export default function App() {
         <strong><a href="#">JP · QS</a></strong>
         <a href="#highlights">Highlights</a>
         <a href="#portfolio">Portfolio</a>
-        <a href="./cv.html">
-          <i className="fa fa-fw fa-file-text-o" /> CV
-        </a>
+        {SHOW_CV && (
+          <a href="./cv.html">
+            <i className="fa fa-fw fa-file-text-o" /> CV
+          </a>
+        )}
       </Navbar>
 
       <Hero>
@@ -264,9 +267,11 @@ export default function App() {
             <div><dt>Projects worked on</dt><dd>{worked}</dd></div>
             <div><dt>2D &amp; 3D take-off</dt><dd>CostX</dd></div>
           </Counts>
-          <Cta href="./cv.html">
-            View CV <i className="fa fa-fw fa-file-text-o" />
-          </Cta>
+          {SHOW_CV && (
+            <Cta href="./cv.html">
+              View CV <i className="fa fa-fw fa-file-text-o" />
+            </Cta>
+          )}
         </div>
         <div className="tape" />
       </Hero>
